@@ -3,7 +3,7 @@
 A responsive, single-page web app that helps a student plan a week of meals and keep food spending inside a weekly budget. Built with semantic HTML, CSS and vanilla JavaScript only 
 
 ## Live Deployment
-Follow the [Live Demo Link](https://livedemo.com) to see live demo
+Follow the [Live Demo Link](https://fullsilicon-alchemist.github.io/stdMealAndBudgetPlanner/) to see live demo
 
 ## Core Workflow
 
