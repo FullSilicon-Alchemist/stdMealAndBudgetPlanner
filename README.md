@@ -10,7 +10,7 @@ A responsive full-stack web application that helps university hostel students pl
 
 - **Render Production App:** `https://std-meal-and-budget-planner.onrender.com` *(configured via `render.yaml` for Render Free Tier; update URL if Render assigns a different subdomain)*
 - **GitHub Repository:** https://github.com/FullSilicon-Alchemist/stdMealAndBudgetPlanner
-- **Assignment 2 Legacy Static Demo (GitHub Pages):** https://fullsilicon-alchemist.github.io/stdMealAndBudgetPlanner/
+
 
 ## Default Demo Accounts
 
