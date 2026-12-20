@@ -1,0 +1,25 @@
+{
+  "name": "std-meal-and-budget-planner",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Student Meal & Budget Planner — MERN stack extension (React, Express, MongoDB) with role-aware access and Community Meal Ideas.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "db": "mkdir -p data/mongo && mongod --dbpath data/mongo --port 27017",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build": "npm --workspace client run build",
+    "start": "npm --workspace server run start",
+    "seed": "npm --workspace server run seed",
+    "seed:fresh": "npm --workspace server run seed:fresh",
+    "test:server": "npm --workspace server test",
+    "test:client": "npm --workspace client test",
+    "test": "npm run test:server && npm run test:client"
+  }
+}

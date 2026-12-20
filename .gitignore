@@ -1,4 +1,26 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build output
+client/dist/
+
+# Environment secrets (never commit real .env files)
+.env
+.env.*
+server/.env
+server/.env.*
+client/.env
+client/.env.*
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Legacy SQLite database & local MongoDB data directory
 data/*.sqlite
 data/*.sqlite-*
+data/mongo/
 *.log
 .DS_Store
+coverage/

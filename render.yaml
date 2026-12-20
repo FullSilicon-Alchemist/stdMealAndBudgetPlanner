@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: std-meal-and-budget-planner
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 2h
+      - key: BCRYPT_ROUNDS
+        value: "12"
+      - key: LOGIN_RATE_LIMIT
+        value: "10"
+      - key: AUTO_SEED
+        value: "true"

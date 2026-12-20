@@ -27,12 +27,14 @@ const SAMPLE = [
 ];
 
 const store = {
-  users: [],
+  users: [{ id: 1, email: 'ayesha@example.com', name: 'Ayesha', password: 'Student#2026', budget: 2000 }],
   meals: [],
-  nextUserId: 1,
+  nextUserId: 2,
   nextMealId: 1,
   uid: null,
 };
+loadSamples(1);
+
 function loadSamples(uid) {
   store.meals = store.meals.filter((m) => m.uid !== uid);
   for (const [name, day, type, cost, calories, prep] of SAMPLE) {

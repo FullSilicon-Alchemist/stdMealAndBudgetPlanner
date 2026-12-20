@@ -363,7 +363,13 @@ td.none { color: var(--muted); }
   border-radius: 8px;
 }
 
-
+/* footer */
+.site-footer {
+  padding: 1rem 0 2rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
 
 /* Tablet: 640px and up */
 @media (min-width: 640px) {
@@ -434,7 +440,9 @@ td.none { color: var(--muted); }
   html { scroll-behavior: auto; }
 }
 
-/* server features, states, dark theme*/
+/* ==========================================================
+   Assignment 2 additions: server features, states, dark theme
+   ========================================================== */
 
 /* The hidden attribute must win over display rules such as .layout { display: grid } */
 [hidden] { display: none !important; }
@@ -558,7 +566,7 @@ td.none { color: var(--muted); }
 
 @media print {
   body { color: #000; background: #fff; }
-  .site-header, .no-print, .skip-link { display: none !important; }
+  .site-header, .site-footer, .no-print, .skip-link { display: none !important; }
   .table-wrap { border: 0; overflow: visible; }
   th, td { white-space: normal; }
 }
@@ -572,7 +580,7 @@ td.none { color: var(--muted); }
   .spinner { animation-duration: 3s; }
 }
 
-/* Dark theme: follows the system unless the user picks light */
+/* ---------- Dark theme: follows the system unless the user picks light ---------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f1713;

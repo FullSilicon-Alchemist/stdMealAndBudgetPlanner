@@ -1,11 +1,11 @@
 import { init, request, setCsrfToken, isDemo, ApiError } from './api.js';
 
-/* 
+/* ==========================================================
    Student Meal & Budget Planner - browser client
    Talks to the PHP JSON API with fetch + async/await.
    Records live on the server; the browser keeps only the
    colour-theme preference in localStorage.
-    */
+   ========================================================== */
 
 /* Constants */
 const WARN_RATIO = 0.8; // warn once 80% of the budget is planned
@@ -65,7 +65,9 @@ const state = {
   filterTimer: null,
 };
 
-/* Small helpers */
+/* ==========================================================
+   Small helpers
+   ========================================================== */
 const moneyFormat = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 });
 const formatMoney = (n) => 'Rs ' + moneyFormat.format(Math.round(n));
 
@@ -97,7 +99,7 @@ async function withBusy(button, busyLabel, job) {
   }
 }
 
-/* Colour theme (the only thing kept in browser storage) */
+/* ---------- Colour theme (the only thing kept in browser storage) ---------- */
 const THEMES = ['auto', 'light', 'dark'];
 
 function readTheme() {
@@ -125,7 +127,7 @@ function cycleTheme() {
   applyTheme(next);
 }
 
-/* Field-level errors from the server */
+/* ---------- Field-level errors from the server ---------- */
 function clearFieldErrors(form) {
   form.querySelectorAll('.field-error').forEach((p) => { p.textContent = ''; p.hidden = true; });
   form.querySelectorAll('[aria-invalid]').forEach((i) => i.removeAttribute('aria-invalid'));
@@ -175,7 +177,9 @@ function handleError(err, { form, target, kind = 'error' } = {}) {
   return shown;
 }
 
-/*    Signed-in / signed-out views */
+/* ==========================================================
+   Signed-in / signed-out views
+   ========================================================== */
 function showSignedOut(message) {
   state.user = null;
   state.editingId = null;
@@ -201,7 +205,9 @@ async function showSignedIn(user) {
   await Promise.all([loadSummary(), loadMeals()]);
 }
 
-/*   Summary (GET api/summary.php) */
+/* ==========================================================
+   Summary (GET api/summary.php)
+   ========================================================== */
 function budgetStatus(total, budget) {
   const ratio = budget > 0 ? total / budget : 0;
   const percent = Math.round(ratio * 100);
@@ -270,7 +276,9 @@ function renderSummary(data) {
   $('footCalories').textContent = moneyFormat.format(totals.calories);
 }
 
-/* Meal list (GET api/meals.php with filters) */
+/* ==========================================================
+   Meal list (GET api/meals.php with filters)
+   ========================================================== */
 function buildQuery() {
   const params = new URLSearchParams();
   const data = new FormData(filterForm);
@@ -377,7 +385,9 @@ function buildMealCard(meal) {
   return li;
 }
 
-/*   Create / update (POST or PUT api/meals.php) */
+/* ==========================================================
+   Create / update (POST or PUT api/meals.php)
+   ========================================================== */
 function resetMealForm() {
   state.editingId = null;
   mealForm.reset();
@@ -482,7 +492,9 @@ async function checkSlot() {
   }
 }
 
-/* Delete, reset, clear */
+/* ==========================================================
+   Delete, reset, clear
+   ========================================================== */
 async function removeMeal(meal) {
   if (!window.confirm(`Remove "${meal.name}" from your plan?`)) return;
   try {
@@ -521,7 +533,9 @@ async function clearAll() {
   }
 }
 
-/*   Budget (PUT api/budget.php) */
+/* ==========================================================
+   Budget (PUT api/budget.php)
+   ========================================================== */
 async function handleBudgetSubmit(event) {
   event.preventDefault();
   clearFieldErrors(budgetForm);
@@ -537,7 +551,9 @@ async function handleBudgetSubmit(event) {
   }
 }
 
-/*    Authentication (POST api/auth.php) */
+/* ==========================================================
+   Authentication (POST api/auth.php)
+   ========================================================== */
 async function submitAuth(form, payload, busyLabel) {
   clearFieldErrors(form);
   showMessage(authMsg, '', 'success');
@@ -579,7 +595,9 @@ async function handleLogout() {
   }
 }
 
-/* Wire up events and start */
+/* ==========================================================
+   Wire up events and start
+   ========================================================== */
 function bindEvents() {
   $('themeToggle').addEventListener('click', cycleTheme);
 

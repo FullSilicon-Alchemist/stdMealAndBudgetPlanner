@@ -26,16 +26,10 @@ function whole_number(mixed $value, int $min, int $max): ?int
     return $value;
 }
 
-/** Length in characters (not bytes). Uses PCRE, so the mbstring extension is not required. */
-function char_length(string $text): int
-{
-    return preg_match_all('/./su', $text);
-}
-
 function clean_text(mixed $value): ?string
 {
-    if (!is_string($value) || preg_match('//u', $value) !== 1) {
-        return null; // not a string, or not valid UTF-8
+    if (!is_string($value)) {
+        return null;
     }
     $collapsed = preg_replace('/\s+/u', ' ', trim($value));
     return is_string($collapsed) ? $collapsed : null;
@@ -49,7 +43,7 @@ function validate_meal(array $in): array
     $name = clean_text($in['name'] ?? null);
     if ($name === null || $name === '') {
         $errors['name'] = 'Meal name is required.';
-    } elseif (char_length($name) < 2 || char_length($name) > 40) {
+    } elseif (mb_strlen($name) < 2 || mb_strlen($name) > 40) {
         $errors['name'] = 'Meal name must be 2 to 40 characters.';
     } elseif (preg_match(TEXT_PATTERN, $name) !== 1) {
         $errors['name'] = "Use only letters, numbers, spaces and . , ' & +";
@@ -115,7 +109,7 @@ function validate_registration(array $in): array
     $clean  = [];
 
     $name = clean_text($in['display_name'] ?? null);
-    if ($name === null || char_length($name) < 2 || char_length($name) > 40) {
+    if ($name === null || mb_strlen($name) < 2 || mb_strlen($name) > 40) {
         $errors['display_name'] = 'Name must be 2 to 40 characters.';
     } elseif (preg_match(TEXT_PATTERN, $name) !== 1) {
         $errors['display_name'] = "Use only letters, numbers, spaces and . , ' & +";
@@ -150,7 +144,7 @@ function validate_filters(array $query): array
 
     if (isset($query['q'])) {
         $q = clean_text($query['q']);
-        if ($q === null || char_length($q) > 40) {
+        if ($q === null || mb_strlen($q) > 40) {
             $errors['q'] = 'Search text must be 40 characters or fewer.';
         } else {
             $clean['q'] = $q;
